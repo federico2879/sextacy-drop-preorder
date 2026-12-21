@@ -26,10 +26,11 @@ const PrivacyPolicy = () => (
         </h2>
         <p className="mb-2">We may collect:</p>
         <ul className="list-disc list-inside space-y-1 pl-2">
-          <li>Name</li>
+          <li>First and last name</li>
           <li>Email address</li>
           <li>Phone / WhatsApp number</li>
-          <li>Preorder details (selected products, sizes, quantities)</li>
+          <li>Instagram username (optional)</li>
+          <li>Preorder details (selected products, sizes, quantities and preorder reference)</li>
         </ul>
       </div>
 
@@ -50,7 +51,7 @@ const PrivacyPolicy = () => (
           3. How Data Is Stored
         </h2>
         <p>
-          Submitted form data may be processed and stored using third-party tools such as Google Forms and Google Sheets.
+          Submitted form data may be processed and stored using third-party tools such as Google Apps Script and Google Sheets.
           We also use Microsoft Clarity to understand how users interact with our website. Clarity may collect anonymized usage data such as clicks, scrolls, and session recordings.
         </p>
       </div>
