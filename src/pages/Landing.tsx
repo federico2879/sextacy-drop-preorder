@@ -61,7 +61,7 @@ const Section = ({
         ? "relative md:flex md:flex-row md:items-center md:gap-16 md:px-16 lg:px-24 md:pt-24 md:pb-10"
         : featuredMerch
           ? "flex flex-col md:flex-row-reverse items-center gap-5 md:gap-12 px-[5vw] md:px-16 lg:px-24 pt-6 pb-8 md:py-12 border-t border-white/15 !mt-0"
-          : `flex flex-col ${reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-8 md:gap-16 px-6 md:px-16 lg:px-24 min-h-screen py-24 md:py-0`
+          : "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-[4vw] md:gap-12 px-[5vw] md:px-16 lg:px-24 py-6 md:py-10 border-t border-white/15 !mt-0"
     }`}
   >
     {featuredEvent && (
@@ -98,11 +98,11 @@ const Section = ({
         </div>
       </div>
     )}
-    <div className={`${featuredEvent ? "hidden md:flex" : "flex"} w-full md:w-1/2 flex-col justify-center`}>
-      <h2 className={`${featuredEvent ? "text-3xl md:text-5xl lg:text-6xl tracking-[0.10em] leading-[1.05]" : featuredMerch ? "text-[7.4vw] md:text-5xl lg:text-6xl tracking-[0.08em] leading-[1.05]" : "text-4xl md:text-6xl lg:text-7xl tracking-[0.18em] leading-[0.9]"} font-semibold uppercase ${featuredMerch ? "mb-2 md:mb-4" : "mb-5"}`} style={{ fontFamily: clashFont }}>
+    <div className={`${featuredEvent ? "hidden md:flex w-full md:w-1/2" : featuredMerch ? "flex w-full md:w-1/2" : `flex min-w-0 w-full ${reverse ? "md:order-2" : ""}`} flex-col justify-center`}>
+      <h2 className={`${featuredEvent ? "text-3xl md:text-5xl lg:text-6xl tracking-[0.10em] leading-[1.05]" : featuredMerch ? "text-[7.4vw] md:text-5xl lg:text-6xl tracking-[0.08em] leading-[1.05]" : "text-[clamp(1.15rem,5.6vw,2rem)] md:text-[clamp(2rem,4vw,3.75rem)] tracking-[0.07em] leading-[1.05]"} font-semibold uppercase ${featuredMerch ? "mb-2 md:mb-4" : featuredEvent ? "mb-5" : "mb-2 md:mb-4"}`} style={{ fontFamily: clashFont }}>
         {title}
       </h2>
-      <p className={`text-sm md:text-base tracking-[0.2em] text-white/40 max-w-sm ${featuredMerch ? "mb-4 md:mb-6" : "mb-8"}`}>
+      <p className={`${featuredEvent || featuredMerch ? "text-sm md:text-base tracking-[0.2em] text-white/40" : "text-[12px] md:text-base tracking-[0.1em] text-white/65"} max-w-sm ${featuredMerch ? "mb-4 md:mb-6" : featuredEvent ? "mb-8" : "mb-4 md:mb-6"}`}>
         {description}
       </p>
       <div>
@@ -111,18 +111,20 @@ const Section = ({
           onClick={link ? undefined : (e) => e.preventDefault()}
           target={link?.startsWith("http") ? "_blank" : undefined}
           rel={link?.startsWith("http") ? "noopener noreferrer" : undefined}
-          className="inline-block text-xs tracking-[0.3em] uppercase border border-white/20 px-8 py-3 text-white/60 hover:text-white hover:border-white/60 transition-all duration-500 font-medium"
+          className={featuredEvent || featuredMerch ? "inline-block text-xs tracking-[0.3em] uppercase border border-white/20 px-8 py-3 text-white/60 hover:text-white hover:border-white/60 transition-all duration-500 font-medium" : "inline-flex min-h-11 items-center justify-center whitespace-nowrap text-[10px] md:text-xs tracking-[0.13em] md:tracking-[0.24em] uppercase border border-white/60 px-3 md:px-7 py-2.5 text-white/90 hover:bg-white hover:text-black transition-colors font-medium"}
           style={{ fontFamily: clashFont }}
         >
           {cta}
         </a>
       </div>
     </div>
-    <div className={`${featuredEvent ? "hidden md:block" : ""} w-full md:w-1/2`}>
+    <div className={`${featuredEvent ? "hidden md:block w-full md:w-1/2" : featuredMerch ? "w-full md:w-1/2" : `w-full min-w-0 ${reverse ? "md:order-1" : ""}`}`}>
       <img
         src={image}
         alt={title}
-        className={`w-full h-[50vh] md:h-[70vh] object-cover rounded-sm opacity-80 ${imageClass}`}
+        loading={featuredEvent || featuredMerch ? "eager" : "lazy"}
+        decoding="async"
+        className={`${featuredEvent || featuredMerch ? "w-full h-[50vh] md:h-[70vh] object-cover rounded-sm opacity-80" : "block w-full aspect-[4/5] md:aspect-[4/3] md:max-h-[390px] object-cover object-[center_45%] opacity-90"} ${imageClass}`}
       />
     </div>
   </section>
@@ -313,12 +315,12 @@ const Landing = () => {
           image={label2}
           cta="Explore"
           link="https://www.instagram.com/sextacyrecords?igsh=MXB0ZGJ1eGxvOXdvMw=="
-          imageClass="object-contain bg-black"
+          imageClass="!object-contain bg-black"
         />
       </div>
 
       {/* Bottom spacing */}
-      <div className="h-[10vh]" />
+      <div className="h-6 md:h-10 border-t border-white/15" />
     </div>
   );
 };
