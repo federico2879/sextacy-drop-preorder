@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/sextacy-logo.png";
 
 // Load Clash Display font (scoped to landing only)
@@ -24,6 +24,7 @@ const playlist1 = getLandingImage("playlist1.jpg", "w-1200,q-70,f-auto");
 const label2 = getLandingImage("label2.jpg", "w-800,q-70,f-auto");
 
 const Section = ({
+  id,
   title,
   description,
   image,
@@ -33,6 +34,7 @@ const Section = ({
   imageClass = "",
   featuredEvent = false,
 }: {
+  id: string;
   title: string;
   description: string;
   image: string;
@@ -43,6 +45,7 @@ const Section = ({
   featuredEvent?: boolean;
 }) => (
   <section
+    id={id}
     data-a
     className={`opacity-0 translate-y-8 transition-all duration-[1s] ease-out flex flex-col ${
       reverse ? "md:flex-row-reverse" : "md:flex-row"
@@ -80,6 +83,36 @@ const Section = ({
 
 const Landing = () => {
   const ref = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const menuItems = [
+    { label: "Events", id: "events-section" },
+    { label: "Merch", id: "merch-section" },
+    { label: "Community", id: "community-section" },
+    { label: "Playlist", id: "playlist-section" },
+    { label: "Sextacy Records", id: "records-section" },
+  ];
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -116,25 +149,64 @@ const Landing = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black pointer-events-none" />
 
-        <div className="relative z-10 flex h-full w-full flex-col items-center text-center justify-between pt-[14vh] pb-[12vh] px-6 md:h-auto md:w-auto md:pt-0 md:pb-0 md:justify-center md:translate-y-14">
-          <div data-a className="opacity-0 translate-y-8 transition-all duration-[1.2s] ease-out mb-4 md:mb-10">
-            <img
-              src={logo}
-              alt="SEXTACY"
-              className="w-[65vw] md:w-[40vw] lg:w-[30vw] brightness-0 invert"
-            />
-          </div>
-          <p
-            data-a
-            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300 text-white/40 text-xs md:text-sm tracking-[0.4em] uppercase absolute top-[24vh] md:static md:mb-[13.5rem] font-medium"
-            style={{ fontFamily: clashFont }}
+        <header ref={headerRef} className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 pt-5 md:px-12 md:pt-8">
+          <a href="/" aria-label="Sextacy home" className="inline-flex items-center min-h-[44px]">
+            <img src={logo} alt="Sextacy" className="w-[110px] md:w-[145px] h-auto brightness-0 invert" />
+          </a>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="landing-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] text-white hover:text-white/70 transition-colors"
           >
-            Respect the music.
-          </p>
+            <span aria-hidden="true" className="block h-[1.5px] w-6 bg-current" />
+            <span aria-hidden="true" className="block h-[1.5px] w-6 bg-current" />
+            <span aria-hidden="true" className="block h-[1.5px] w-6 bg-current" />
+          </button>
+          {menuOpen && (
+            <nav id="landing-menu" aria-label="Main navigation" className="absolute right-6 top-full mt-2 w-[min(260px,calc(100vw-3rem))] border border-white/15 bg-black/95 backdrop-blur-md px-5 py-3 md:right-12">
+              {menuItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setMenuOpen(false);
+                    document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="block py-3 text-xs tracking-[0.18em] uppercase text-white/80 hover:text-white focus-visible:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          )}
+        </header>
+
+        <div className="relative z-10 flex h-full w-full flex-col items-center text-center px-6 md:h-auto md:w-auto md:justify-center md:translate-y-14">
+          <div className="absolute inset-x-0 bottom-[calc(50%_+_min(33.35vw,32svh)_-_0.25rem)] flex flex-col items-center md:static">
+            <div data-a className="opacity-0 translate-y-8 transition-all duration-[1.2s] ease-out mb-2 md:mb-4">
+              <img
+                src={logo}
+                alt="SEXTACY"
+                className="w-[65vw] md:w-[40vw] lg:w-[30vw] brightness-0 invert"
+              />
+            </div>
+            <p
+              data-a
+              className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300 text-white/65 md:text-white/50 text-xs md:text-sm tracking-[0.4em] uppercase font-medium"
+              style={{ fontFamily: clashFont }}
+            >
+              Respect the music.
+            </p>
+          </div>
           <button
             data-a
             onClick={scrollToContent}
-            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-500 border border-white/30 px-10 py-4 text-xs tracking-[0.3em] uppercase text-white/70 hover:text-white hover:border-white hover:bg-white/5 transition-colors duration-500 font-medium mt-[3vh] md:mt-0"
+            className="absolute top-[calc(50%_+_min(33.35vw,32svh)_-_0.5rem)] md:static md:mt-[9rem] opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-500 border border-white/30 px-10 py-4 text-xs tracking-[0.3em] uppercase text-white/70 hover:text-white hover:border-white hover:bg-white/5 transition-colors duration-500 font-medium"
             style={{ fontFamily: clashFont }}
           >
             Explore now
@@ -147,6 +219,7 @@ const Landing = () => {
       {/* ─── SECTIONS ─── */}
       <div id="landing-sections" className="space-y-8">
         <Section
+          id="events-section"
           title="SEXTACY ONE / TUE 22ND DEC"
           description="One Le Box. Special guest Dante (Lost Boys). Free entry till 00:30."
           image={eventPoster}
@@ -156,6 +229,7 @@ const Landing = () => {
           link={ticketUrl}
         />
         <Section
+          id="merch-section"
           title="Merch"
           description="The collection."
           image={events2}
@@ -165,6 +239,7 @@ const Landing = () => {
           reverse
         />
         <Section
+          id="community-section"
           title="Community"
           description="Join the movement."
           image={community1}
@@ -172,6 +247,7 @@ const Landing = () => {
           link="https://chat.whatsapp.com/LZc7UYX11WCH8GGeEa6pYS"
         />
         <Section
+          id="playlist-section"
           title="Playlist"
           description="Listen to the sound."
           image={playlist1}
@@ -180,6 +256,7 @@ const Landing = () => {
           reverse
         />
         <Section
+          id="records-section"
           title="Sextacy Records"
           description="Explore the label."
           image={label2}
