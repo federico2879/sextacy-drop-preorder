@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { type Product, reMerchTransform } from "@/data/products";
+import { type Product, reMerchTransform, formatPrice } from "@/data/products";
 
 interface ProductCardProps {
   product: Product;
@@ -35,7 +35,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           {product.name}
         </p>
         <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground/60 mt-2">
-          Drop // 02
+          {formatPrice(product.price)} · Drop // 02
         </p>
       </Link>
     </div>
