@@ -3,16 +3,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import { getProduct, reMerchTransform } from "@/data/products";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 
-const PRODUCT_DESCRIPTIONS: Record<number, string> = {
-  1: "Horizontal black and white.\nPure pattern.",
-  2: "A car in flames.\nNo control.",
-  3: "The S on your back.\nNothing else matters.",
-  4: "Red and white lines.\nTension.",
-  5: "Sweet, but not innocent.",
-  6: "Built from kisses.\nRespect the music.",
-  7: "Raw writing.\nNo rules.",
-};
-
 const ProductPage = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
@@ -98,9 +88,10 @@ const ProductPage = () => {
               <div className="absolute inset-0 bg-muted animate-pulse" />
             )}
             <img
+              key={images[activeImage]}
               src={reMerchTransform(images[activeImage], "w-1400,q-70,f-auto")}
               alt={product.name}
-              className={`w-full aspect-[4/5] object-cover transition-all duration-500 ${
+              className={`w-full aspect-[4/5] object-contain transition-all duration-500 ${
                 imageLoaded[activeImage] ? "opacity-100" : "opacity-0"
               } ${isZoomed ? "scale-[2] cursor-zoom-out" : ""}`}
               style={isZoomed ? { transformOrigin: `${zoomPos.x}% ${zoomPos.y}%` } : undefined}
@@ -110,14 +101,14 @@ const ProductPage = () => {
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); goPrev(); }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-background/70 backdrop-blur-sm border border-border text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-background"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-background/70 backdrop-blur-sm border border-border text-foreground opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-background"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); goNext(); }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-background/70 backdrop-blur-sm border border-border text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-background"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-background/70 backdrop-blur-sm border border-border text-foreground opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-background"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -164,14 +155,11 @@ const ProductPage = () => {
         {/* Details — editorial, no transactional UI */}
         <div className="flex flex-col justify-center">
           <p className="text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            Drop // 01
+            Drop // 02
           </p>
           <h1 className="text-2xl md:text-3xl tracking-[0.15em] uppercase text-foreground mb-4 font-medium">
             {product.name}
           </h1>
-          <p className="text-sm leading-relaxed text-muted-foreground mb-12 max-w-md whitespace-pre-line">
-            {PRODUCT_DESCRIPTIONS[product.id] ?? "Heavyweight 240gsm cotton. Oversized boxy fit. Screen-printed front\ngraphic. Cut and sewn in Italy."}
-          </p>
           <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground/60">
             Collection piece.
           </p>
