@@ -108,25 +108,25 @@ const Landing = () => {
       style={{ fontFamily: "'Clash Display', 'Inter', sans-serif" }}
     >
       {/* ─── HERO ─── */}
-      <section className="relative h-screen h-[100svh] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[clamp(470px,138vw,680px)] md:h-[100svh] flex items-center justify-center overflow-hidden">
         <img
           src={events2}
           alt=""
-          className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-auto object-contain [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] md:inset-0 md:translate-y-0 md:h-full md:object-cover md:[mask-image:none]"
+          className="absolute left-0 top-[23%] w-full h-[70%] object-cover object-center [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_78%,transparent)] md:inset-0 md:h-full md:[mask-image:none]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black pointer-events-none md:from-black/60" />
 
-        <div className="relative z-10 flex h-full w-full flex-col items-center text-center justify-between pt-[14vh] pb-[12vh] px-6 md:h-auto md:w-auto md:pt-0 md:pb-0 md:justify-center md:translate-y-14">
-          <div data-a className="opacity-0 translate-y-8 transition-all duration-[1.2s] ease-out mb-4 md:mb-10">
+        <div className="relative z-10 flex h-full w-full flex-col items-center text-center justify-start pt-[10vw] px-6 md:h-auto md:w-auto md:pt-0 md:justify-center md:translate-y-14">
+          <div data-a className="opacity-0 translate-y-8 transition-all duration-[1.2s] ease-out mb-3 md:mb-10">
             <img
               src={logo}
               alt="SEXTACY"
-              className="w-[65vw] md:w-[40vw] lg:w-[30vw] brightness-0 invert"
+              className="w-[78vw] max-w-[500px] md:max-w-none md:w-[40vw] lg:w-[30vw] brightness-0 invert"
             />
           </div>
           <p
             data-a
-            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300 text-white/40 text-xs md:text-sm tracking-[0.4em] uppercase absolute top-[24vh] md:static md:mb-[13.5rem] font-medium"
+            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300 text-white/75 md:text-white/40 text-[11px] md:text-sm tracking-[0.4em] uppercase md:mb-[13.5rem] font-medium"
             style={{ fontFamily: clashFont }}
           >
             Respect the music.
@@ -134,19 +134,44 @@ const Landing = () => {
           <button
             data-a
             onClick={scrollToContent}
-            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-500 border border-white/30 px-10 py-4 text-xs tracking-[0.3em] uppercase text-white/70 hover:text-white hover:border-white hover:bg-white/5 transition-colors duration-500 font-medium mt-[3vh] md:mt-0"
+            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-500 absolute bottom-[12%] md:static border border-white/80 md:border-white/30 px-10 py-4 text-xs tracking-[0.3em] uppercase text-white md:text-white/70 bg-black/35 md:bg-transparent hover:text-white hover:border-white hover:bg-white/5 transition-colors duration-500 font-medium"
             style={{ fontFamily: clashFont }}
           >
             Explore now
           </button>
+          <span aria-hidden="true" className="absolute bottom-[5%] h-3 w-3 rotate-45 border-b border-r border-white/80 md:hidden" />
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 md:h-32 bg-gradient-to-t from-black to-transparent pointer-events-none" />
       </section>
 
       {/* ─── SECTIONS ─── */}
       <div id="landing-sections" className="space-y-8">
-        <Section
+        <div>
+          <section className="md:hidden grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center gap-3 border-t border-white/15 px-4 py-6 bg-[radial-gradient(ellipse_at_bottom_right,rgba(160,0,0,0.16),transparent_65%)]">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-white/65 mb-3">
+                <span aria-hidden="true" className="text-red-600 text-lg leading-none">✦</span>
+                Next event
+              </p>
+              <h2 className="text-[clamp(1.1rem,5.4vw,2rem)] font-semibold uppercase leading-[1.05] tracking-[0.04em]">
+                SEXTACY ONE
+              </h2>
+              <p className="mt-2 text-[10px] tracking-[0.18em] uppercase text-white/85">TUE 22ND DEC</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-white/60">One Le Box · Dante (Lost Boys)<br />Free entry till 00:30</p>
+              <a
+                href={ticketUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center justify-center border border-white/80 px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black transition-colors"
+              >
+                Get tickets ↗
+              </a>
+            </div>
+            <img src={eventPoster} alt="SEXTACY ONE / TUE 22ND DEC" className="block w-full h-auto object-contain" />
+          </section>
+          <div className="hidden md:block">
+          <Section
           title="SEXTACY ONE / TUE 22ND DEC"
           description="One Le Box. Special guest Dante (Lost Boys). Free entry till 00:30."
           image={eventPoster}
@@ -155,6 +180,8 @@ const Landing = () => {
           cta="Get tickets"
           link={ticketUrl}
         />
+          </div>
+        </div>
         <Section
           title="Merch"
           description="The collection."
