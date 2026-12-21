@@ -35,7 +35,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           {product.name}
         </p>
         <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground/60 mt-2">
-          Drop // 01
+          Drop // 02
         </p>
       </Link>
     </div>

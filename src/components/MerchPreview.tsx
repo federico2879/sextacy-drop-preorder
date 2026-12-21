@@ -6,7 +6,7 @@ const MerchPreview = () => {
     <section id="collection" className="section-padding">
       <div className="text-center mb-16">
         <p className="text-xs tracking-[0.4em] uppercase text-muted-foreground mb-2">
-          Drop // 01
+          Drop // 02
         </p>
         <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground/50">
           The collection.
