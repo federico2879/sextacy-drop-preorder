@@ -16,8 +16,8 @@ const LANDING_IMAGEKIT_BASE = "https://ik.imagekit.io/sextacy/landing/";
 const getLandingImage = (filename: string, transform = "w-1200,q-70,f-auto") =>
   `${LANDING_IMAGEKIT_BASE}${filename}?tr=${transform}`;
 
-const events2 = "/landing/dec22-shooting.webp";
-const eventPoster = "/events/sextacy_22.12_xceed.webp";
+const events2 = "https://ik.imagekit.io/sextacy/landing/MATRIMONIO.jpg?tr=w-1800,q-80,f-auto";
+const eventPoster = "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png?tr=w-1400,q-85,f-auto";
 const ticketUrl = "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2";
 const community1 = getLandingImage("community1.jpg", "w-1200,q-70,f-auto");
 const playlist1 = getLandingImage("playlist1.jpg", "w-1200,q-70,f-auto");
@@ -31,6 +31,7 @@ const Section = ({
   link,
   reverse = false,
   imageClass = "",
+  featuredEvent = false,
 }: {
   title: string;
   description: string;
@@ -39,15 +40,16 @@ const Section = ({
   link?: string;
   reverse?: boolean;
   imageClass?: string;
+  featuredEvent?: boolean;
 }) => (
   <section
     data-a
-    className={`opacity-0 translate-y-8 transition-all duration-[1s] ease-out min-h-screen flex flex-col ${
+    className={`opacity-0 translate-y-8 transition-all duration-[1s] ease-out flex flex-col ${
       reverse ? "md:flex-row-reverse" : "md:flex-row"
-    } items-center gap-8 md:gap-16 px-6 md:px-16 lg:px-24 py-24 md:py-0`}
+    } items-center gap-8 md:gap-16 px-6 md:px-16 lg:px-24 ${featuredEvent ? "py-12 md:py-24" : "min-h-screen py-24 md:py-0"}`}
   >
     <div className="w-full md:w-1/2 flex flex-col justify-center">
-      <h2 className="text-4xl md:text-6xl lg:text-7xl font-semibold uppercase tracking-[0.18em] leading-[0.9] mb-5" style={{ fontFamily: clashFont }}>
+      <h2 className={`${featuredEvent ? "text-3xl md:text-5xl lg:text-6xl tracking-[0.10em] leading-[1.05]" : "text-4xl md:text-6xl lg:text-7xl tracking-[0.18em] leading-[0.9]"} font-semibold uppercase mb-5`} style={{ fontFamily: clashFont }}>
         {title}
       </h2>
       <p className="text-sm md:text-base tracking-[0.2em] text-white/40 mb-8 max-w-sm">
@@ -106,15 +108,15 @@ const Landing = () => {
       style={{ fontFamily: "'Clash Display', 'Inter', sans-serif" }}
     >
       {/* ─── HERO ─── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen h-[100svh] flex items-center justify-center overflow-hidden">
         <img
           src={events2}
           alt=""
-          className="absolute inset-0 w-full h-full object-contain md:object-cover"
+          className="absolute inset-0 w-full h-full object-contain md:object-cover [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] md:[mask-image:none]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col items-center text-center px-6 md:translate-y-14 -translate-y-[1vh]">
+        <div className="relative z-10 flex h-full w-full flex-col items-center text-center justify-between pt-[14vh] pb-[12vh] px-6 md:h-auto md:w-auto md:pt-0 md:pb-0 md:justify-center md:translate-y-14">
           <div data-a className="opacity-0 translate-y-8 transition-all duration-[1.2s] ease-out mb-4 md:mb-10">
             <img
               src={logo}
@@ -124,7 +126,7 @@ const Landing = () => {
           </div>
           <p
             data-a
-            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300 text-white/40 text-xs md:text-sm tracking-[0.4em] uppercase mb-[32vh] md:mb-[13.5rem] font-medium"
+            className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300 text-white/40 text-xs md:text-sm tracking-[0.4em] uppercase absolute top-[24vh] md:static md:mb-[13.5rem] font-medium"
             style={{ fontFamily: clashFont }}
           >
             Respect the music.
@@ -148,7 +150,8 @@ const Landing = () => {
           title="SEXTACY ONE / TUE 22ND DEC"
           description="One Le Box. Special guest Dante (Lost Boys). Free entry till 00:30."
           image={eventPoster}
-          imageClass="!object-contain !h-auto !opacity-100"
+          imageClass="!object-contain !h-auto md:!h-auto !opacity-100"
+          featuredEvent
           cta="Get tickets"
           link={ticketUrl}
         />
