@@ -3,9 +3,6 @@ import { Link } from "react-router-dom";
 
 const clashFont = "'Clash Display', 'Inter', sans-serif";
 
-const IK_BASE = "https://ik.imagekit.io/sextacy/landing/";
-const img = (file: string, tr = "w-1200,q-70,f-auto") => `${IK_BASE}${file}?tr=${tr}`;
-
 type EventItem = {
   title: string;
   description: string;
@@ -21,7 +18,7 @@ const events: EventItem[] = [
     description: "Special guest Dante (Lost Boys). Free entry till 00:30.",
     date: "22 December 2026",
     location: "One Le Box",
-    image: "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png?tr=w-1400,q-85,f-auto",
+    image: "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png",
     link: "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2",
   },
 ];
