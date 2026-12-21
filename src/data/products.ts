@@ -22,28 +22,28 @@ export interface Product {
 
 const dropProducts = [
   {
-    id: 1,
-    name: "RECORDS 2024 longsleeve",
-    cover: "RecordsTurin_Mockup.jpg",
-    photos: ["LAUREA.jpg","MATRIMONIO.jpg"],
-  },
-  {
-    id: 2,
-    name: "I LOVE SEXTACY tee",
-    cover: "LoveTee_Mockup.jpg",
-    photos: ["VIRGI_1.jpg","VIRGI_2.jpg","PSICOLOGA.jpg","MATRIMONIO.jpg"],
-  },
-  {
     id: 3,
     name: "SEXTACY RECORDS hoodie",
     cover: "FELPA_RECORDS.jpeg",
     photos: ["BOCCIOFILA_1.jpg","BOCCIOFILA_2.jpg"],
   },
   {
+    id: 1,
+    name: "RECORDS 2024 longsleeve",
+    cover: "RecordsTurin_Mockup.jpg",
+    photos: ["LAUREA.jpg","MATRIMONIO.jpg"],
+  },
+  {
     id: 4,
     name: "SXTRTM tee",
     cover: "SXTRTM_Mockup.jpg",
     photos: ["MATRIMONIO.jpg"],
+  },
+  {
+    id: 2,
+    name: "I LOVE SEXTACY tee",
+    cover: "LoveTee_Mockup.jpg",
+    photos: ["VIRGI_1.jpg","VIRGI_2.jpg","PSICOLOGA.jpg","MATRIMONIO.jpg"],
   },
   {
     id: 5,
