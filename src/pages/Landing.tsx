@@ -112,7 +112,7 @@ const Landing = () => {
         <img
           src={events2}
           alt=""
-          className="absolute left-0 top-[23%] w-full h-[70%] object-cover object-center [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_78%,transparent)] md:inset-0 md:h-full md:[mask-image:none]"
+          className="absolute left-0 top-[25%] w-full h-[64%] object-cover object-center [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_78%,transparent)] md:inset-0 md:h-full md:[mask-image:none]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black pointer-events-none md:from-black/60" />
 
@@ -163,7 +163,7 @@ const Landing = () => {
                 href={ticketUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center justify-center border border-white/80 px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black transition-colors"
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center border border-white/80 px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-white hover:bg-white hover:text-black transition-colors"
               >
                 Get tickets ↗
               </a>
