@@ -1,8 +1,8 @@
 import type { CartItem } from "@/context/CartContext";
 
 // Public URL of the deployed Google Apps Script web app, not a credential.
-// Leave empty until setup and end-to-end testing are complete.
-export const PREORDER_ENDPOINT = "";
+// Private sheet is accessed only by the deployed order-ingestion web app.
+export const PREORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRxISaRWfysPsXhJPnrsmfcGK6GKeMNu61n-Slbt3cBCY9SMPmCLp7y1G5wbapgImMVw/exec";
 export const PREORDER_ENABLED = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(PREORDER_ENDPOINT);
 
 export interface PreorderPayload {
