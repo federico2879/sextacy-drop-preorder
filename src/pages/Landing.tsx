@@ -23,6 +23,7 @@ const getLandingImage = (filename: string, transform = "w-1200,q-70,f-auto") =>
   `${LANDING_IMAGEKIT_BASE}${filename}?tr=${transform}`;
 
 const events2 = "https://ik.imagekit.io/sextacy/landing/MATRIMONIO.jpg";
+const merchDrop = "https://ik.imagekit.io/sextacy/landing/VIRGI.jpg";
 const eventPoster = "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png";
 const ticketUrl = "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2";
 const community1 = getLandingImage("community1.jpg", "w-1200,q-70,f-auto");
@@ -39,6 +40,7 @@ const Section = ({
   reverse = false,
   imageClass = "",
   featuredEvent = false,
+  featuredMerch = false,
 }: {
   id: string;
   title: string;
@@ -49,14 +51,17 @@ const Section = ({
   reverse?: boolean;
   imageClass?: string;
   featuredEvent?: boolean;
+  featuredMerch?: boolean;
 }) => (
   <section
     id={id}
     data-a
     className={`opacity-0 translate-y-8 transition-all duration-[1s] ease-out ${
       featuredEvent
-        ? "relative md:flex md:flex-row md:items-center md:gap-16 md:px-16 lg:px-24 md:py-24"
-        : `flex flex-col ${reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-8 md:gap-16 px-6 md:px-16 lg:px-24 min-h-screen py-24 md:py-0`
+        ? "relative md:flex md:flex-row md:items-center md:gap-16 md:px-16 lg:px-24 md:pt-24 md:pb-10"
+        : featuredMerch
+          ? "flex flex-col md:flex-row-reverse items-center gap-5 md:gap-12 px-[5vw] md:px-16 lg:px-24 pt-6 pb-8 md:py-12 border-t border-white/15 !mt-0"
+          : `flex flex-col ${reverse ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-8 md:gap-16 px-6 md:px-16 lg:px-24 min-h-screen py-24 md:py-0`
     }`}
   >
     {featuredEvent && (
@@ -94,10 +99,10 @@ const Section = ({
       </div>
     )}
     <div className={`${featuredEvent ? "hidden md:flex" : "flex"} w-full md:w-1/2 flex-col justify-center`}>
-      <h2 className={`${featuredEvent ? "text-3xl md:text-5xl lg:text-6xl tracking-[0.10em] leading-[1.05]" : "text-4xl md:text-6xl lg:text-7xl tracking-[0.18em] leading-[0.9]"} font-semibold uppercase mb-5`} style={{ fontFamily: clashFont }}>
+      <h2 className={`${featuredEvent ? "text-3xl md:text-5xl lg:text-6xl tracking-[0.10em] leading-[1.05]" : featuredMerch ? "text-[7.4vw] md:text-5xl lg:text-6xl tracking-[0.08em] leading-[1.05]" : "text-4xl md:text-6xl lg:text-7xl tracking-[0.18em] leading-[0.9]"} font-semibold uppercase ${featuredMerch ? "mb-2 md:mb-4" : "mb-5"}`} style={{ fontFamily: clashFont }}>
         {title}
       </h2>
-      <p className="text-sm md:text-base tracking-[0.2em] text-white/40 mb-8 max-w-sm">
+      <p className={`text-sm md:text-base tracking-[0.2em] text-white/40 max-w-sm ${featuredMerch ? "mb-4 md:mb-6" : "mb-8"}`}>
         {description}
       </p>
       <div>
@@ -275,10 +280,11 @@ const Landing = () => {
         />
         <Section
           id="merch-section"
-          title="Merch"
+          title="MERCH DROP //02"
           description="The collection."
-          image={events2}
-          imageClass="!object-contain !h-auto md:!h-auto"
+          image={merchDrop}
+          imageClass="!object-contain !h-auto md:!h-auto !opacity-100"
+          featuredMerch
           cta="View collection"
           link="/merch"
           reverse
