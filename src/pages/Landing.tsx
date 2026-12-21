@@ -16,8 +16,8 @@ const LANDING_IMAGEKIT_BASE = "https://ik.imagekit.io/sextacy/landing/";
 const getLandingImage = (filename: string, transform = "w-1200,q-70,f-auto") =>
   `${LANDING_IMAGEKIT_BASE}${filename}?tr=${transform}`;
 
-const events2 = "https://ik.imagekit.io/sextacy/landing/MATRIMONIO.jpg?tr=w-1800,q-80,f-auto";
-const eventPoster = "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png?tr=w-1400,q-85,f-auto";
+const events2 = "https://ik.imagekit.io/sextacy/landing/MATRIMONIO.jpg";
+const eventPoster = "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png";
 const ticketUrl = "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2";
 const community1 = getLandingImage("community1.jpg", "w-1200,q-70,f-auto");
 const playlist1 = getLandingImage("playlist1.jpg", "w-1200,q-70,f-auto");
@@ -112,7 +112,7 @@ const Landing = () => {
         <img
           src={events2}
           alt=""
-          className="absolute inset-0 w-full h-full object-contain md:object-cover [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] md:[mask-image:none]"
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-auto object-contain [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] md:inset-0 md:translate-y-0 md:h-full md:object-cover md:[mask-image:none]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black pointer-events-none" />
 
@@ -159,6 +159,7 @@ const Landing = () => {
           title="Merch"
           description="The collection."
           image={events2}
+          imageClass="!object-contain !h-auto md:!h-auto"
           cta="View collection"
           link="/merch"
           reverse
