@@ -185,7 +185,7 @@ const ProductPage = () => {
               </fieldset>
               <div>
                 <label htmlFor="preorder-quantity" className="block text-xs tracking-[0.25em] uppercase text-muted-foreground mb-3">Quantity</label>
-                <input id="preorder-quantity" type="number" min={1} max={99} value={quantity} onChange={e => {setQty(Math.max(1, Math.min(99, Number(e.target.value) || 1))); setAdded(false);}} className="w-24 h-12 px-3 bg-card border border-border focus:border-foreground text-foreground" />
+                <input id="preorder-quantity" type="number" min={1} max={99} value={quantity} onChange={e => {setQty(Math.max(1, Math.min(99, Math.floor(Number(e.target.value)) || 1))); setAdded(false);}} className="w-24 h-12 px-3 bg-card border border-border focus:border-foreground text-foreground" />
               </div>
               <button type="button" disabled={!size || (items.find(i => i.productId === String(product.id) && i.size === size)?.quantity || 0) + quantity > 99} onClick={() => {addItem(String(product.id), size, quantity); setAdded(true);}} className="border border-foreground px-6 py-4 text-xs tracking-[0.25em] uppercase transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 disabled:cursor-not-allowed">
                 Add to preorder
