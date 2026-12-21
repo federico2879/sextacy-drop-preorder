@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import logo from "@/assets/sextacy-logo.png";
-import eventsHome from "@/assets/events-home.jpg";
 
 // Load Clash Display font (scoped to landing only)
 const clashLink = document.createElement("link");
@@ -17,10 +16,10 @@ const LANDING_IMAGEKIT_BASE = "https://ik.imagekit.io/sextacy/landing/";
 const getLandingImage = (filename: string, transform = "w-1200,q-70,f-auto") =>
   `${LANDING_IMAGEKIT_BASE}${filename}?tr=${transform}`;
 
-const events2 = getLandingImage("events2.jpg", "w-1800,q-70,f-auto");
-const events1 = getLandingImage("events1.jpg", "w-1200,q-70,f-auto");
+const events2 = "/landing/dec22-shooting.webp";
+const eventPoster = "/events/sextacy_22.12_xceed.webp";
+const ticketUrl = "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2";
 const community1 = getLandingImage("community1.jpg", "w-1200,q-70,f-auto");
-const merch1 = getLandingImage("merch1.jpg", "w-1200,q-70,f-auto");
 const playlist1 = getLandingImage("playlist1.jpg", "w-1200,q-70,f-auto");
 const label2 = getLandingImage("label2.jpg", "w-800,q-70,f-auto");
 
@@ -111,9 +110,9 @@ const Landing = () => {
         <img
           src={events2}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-contain md:object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black" />
 
         <div className="relative z-10 flex flex-col items-center text-center px-6 md:translate-y-14 -translate-y-[1vh]">
           <div data-a className="opacity-0 translate-y-8 transition-all duration-[1.2s] ease-out mb-4 md:mb-10">
@@ -146,11 +145,20 @@ const Landing = () => {
       {/* ─── SECTIONS ─── */}
       <div id="landing-sections" className="space-y-8">
         <Section
-          title="Events"
-          description="The night is not for everyone."
-          image={eventsHome}
-          cta="Join the night"
-          link="/events"
+          title="SEXTACY ONE / TUE 22ND DEC"
+          description="One Le Box. Special guest Dante (Lost Boys). Free entry till 00:30."
+          image={eventPoster}
+          imageClass="!object-contain !h-auto !opacity-100"
+          cta="Get tickets"
+          link={ticketUrl}
+        />
+        <Section
+          title="Merch"
+          description="The collection."
+          image={events2}
+          cta="View collection"
+          link="/merch"
+          reverse
         />
         <Section
           title="Community"
@@ -158,14 +166,6 @@ const Landing = () => {
           image={community1}
           cta="Join WhatsApp"
           link="https://chat.whatsapp.com/LZc7UYX11WCH8GGeEa6pYS"
-          reverse
-        />
-        <Section
-          title="Drop // 01"
-          description="The collection."
-          image={merch1}
-          cta="View collection"
-          link="/merch"
         />
         <Section
           title="Playlist"
