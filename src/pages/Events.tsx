@@ -17,11 +17,12 @@ type EventItem = {
 
 const events: EventItem[] = [
   {
-    title: "SUMMER CLOSING PARTY AT PISTA 500",
-    description:
-      "Closing of the summer party with Club Silencio and Veramente at Pista 500, Lingotto. Accreditation here:",
-    image: "/events/Sexamente_pista500_post1.png",
-    link: "https://to.clubsilencio.it/pista-500/?src=sexamente",
+    title: "SEXTACY ONE / TUE 22ND DEC",
+    description: "Special guest Dante (Lost Boys). Free entry till 00:30.",
+    date: "22 December 2026",
+    location: "One Le Box",
+    image: "/events/sextacy_22.12_xceed.webp",
+    link: "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2",
   },
 ];
 
