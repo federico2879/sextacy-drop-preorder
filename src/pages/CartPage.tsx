@@ -101,7 +101,7 @@ const CartPage = () => {
         </div>
         <div className="flex justify-between items-center mb-10"><p className="text-sm tracking-[0.2em] uppercase">Total · {itemCount} {itemCount === 1 ? "item" : "items"}</p><p className="text-xl font-medium">{formatPrice(total)}</p></div>
         <h2 className="text-xs tracking-[0.3em] uppercase text-muted-foreground text-center mb-6">Your details</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <form data-clarity-mask="true" onSubmit={handleSubmit} className="flex flex-col gap-5">
           <fieldset disabled={!!pending} className="flex flex-col gap-5 disabled:opacity-75">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <label className="text-xs text-muted-foreground">First name <input className={INPUT_CLASS} name="firstName" required autoComplete="given-name" maxLength={70} /></label>
@@ -123,7 +123,7 @@ const CartPage = () => {
         {pending && !sending && !receipt && (
           <div className="mt-4 flex flex-col gap-3">
             <button type="button" className={BUTTON_CLASS} onClick={() => void send(pending)}>Retry confirmation</button>
-            <form method="POST" action={PREORDER_ENDPOINT}>
+            <form data-clarity-mask="true" method="POST" action={PREORDER_ENDPOINT}>
               <input type="hidden" name="payload" value={JSON.stringify(pending)} />
               <input type="hidden" name="mode" value="page" />
               <button type="submit" className={BUTTON_CLASS+" w-full"}>Open confirmation page</button>
