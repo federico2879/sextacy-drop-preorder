@@ -21,7 +21,7 @@ const events: EventItem[] = [
     description: "Special guest Dante (Lost Boys). Free entry till 00:30.",
     date: "22 December 2026",
     location: "One Le Box",
-    image: "/events/sextacy_22.12_xceed.webp",
+    image: "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png?tr=w-1400,q-85,f-auto",
     link: "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2",
   },
 ];
@@ -72,7 +72,7 @@ const Events = () => {
               <img
                 src={ev.image}
                 alt={ev.title}
-                className="block w-full h-auto md:h-[420px] object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                className="block w-full h-auto md:max-h-[520px] object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-700"
               />
             </div>
             <div className="w-full md:w-1/2 lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
