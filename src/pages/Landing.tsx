@@ -23,7 +23,7 @@ const getLandingImage = (filename: string, transform = "w-1200,q-70,f-auto") =>
   `${LANDING_IMAGEKIT_BASE}${filename}?tr=${transform}`;
 
 const events2 = "https://ik.imagekit.io/sextacy/landing/MATRIMONIO.jpg";
-const merchDrop = "https://ik.imagekit.io/sextacy/landing/VIRGI.jpg";
+const merchDrop = getLandingImage("VIRGI.jpg", "w-1200,q-70,f-auto");
 const eventPoster = "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png";
 const ticketUrl = "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2";
 const community1 = getLandingImage("community1.jpg", "w-1200,q-70,f-auto");
