@@ -3,9 +3,6 @@ import { Link } from "react-router-dom";
 
 const clashFont = "'Clash Display', 'Inter', sans-serif";
 
-const IK_BASE = "https://ik.imagekit.io/sextacy/landing/";
-const img = (file: string, tr = "w-1200,q-70,f-auto") => `${IK_BASE}${file}?tr=${tr}`;
-
 type EventItem = {
   title: string;
   description: string;
@@ -17,11 +14,12 @@ type EventItem = {
 
 const events: EventItem[] = [
   {
-    title: "SUMMER CLOSING PARTY AT PISTA 500",
-    description:
-      "Closing of the summer party with Club Silencio and Veramente at Pista 500, Lingotto. Accreditation here:",
-    image: "/events/Sexamente_pista500_post1.png",
-    link: "https://to.clubsilencio.it/pista-500/?src=sexamente",
+    title: "SEXTACY ONE / TUE 22ND DEC",
+    description: "Special guest Dante (Lost Boys). Free entry till 00:30.",
+    date: "22 December 2026",
+    location: "One Le Box",
+    image: "https://ik.imagekit.io/sextacy/landing/sextacy_22.12_xceed.png",
+    link: "https://xceed.me/en/torino/event/sextacy-pres-dante-tuesday-one-torino/256260/channel/one-torino-2",
   },
 ];
 
@@ -71,7 +69,7 @@ const Events = () => {
               <img
                 src={ev.image}
                 alt={ev.title}
-                className="block w-full h-auto md:h-[420px] object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                className="block w-full h-auto md:max-h-[520px] object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-700"
               />
             </div>
             <div className="w-full md:w-1/2 lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
