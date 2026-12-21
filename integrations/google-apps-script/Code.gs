@@ -48,7 +48,7 @@ function setupDrop02() {
     const row=index+2;
     const formulas=SIZES.map(size=>{
       const column=columnLetter(META_HEADERS.length+VARIANTS.findIndex(v=>v.key===p.id+":"+size)+1);
-      return '=SUMIF(Ordini!$J$2:$J,"<>Annullato",Ordini!'+column+'$2:'+column+')';
+      return '=SUMIF(Ordini!$J$2:$J;"<>Annullato";Ordini!'+column+'$2:'+column+')';
     });
     summary.getRange(row,1).setValue(p.name);
     summary.getRange(row,2,1,5).setFormulas([formulas]);
